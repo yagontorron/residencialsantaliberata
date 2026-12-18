@@ -89,49 +89,56 @@ export default function App() {
       <main>
       {/* HERO */}
       <section className="pt-24 md:pt-28 pb-16 md:pb-20 px-6 md:px-12">
-        <div className="max-w-[1300px] mx-auto text-center flex flex-col">
-          <Reveal delay={120}>
-            <div className="relative max-w-4xl mx-auto w-fit" style={{ boxShadow: "0 30px 80px -40px rgba(43,31,20,0.25)" }}>
-              <img
-                src={fachada}
-                alt="Fachada de Residencial Santa Liberata, ilustración a mano"
-                width={1600}
-                height={800}
-                fetchPriority="high"
-                decoding="async"
-                className="block w-auto h-auto max-w-full md:max-h-[44vh] object-contain"
-              />
+        <div className="max-w-[1300px] mx-auto">
+          <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14 xl:gap-20">
+            <Reveal delay={120} className="order-1 lg:order-2 mb-8 lg:mb-0">
+              <div className="relative max-w-4xl mx-auto w-full lg:max-w-none">
+                <picture>
+                  <source media="(min-width: 1024px)" srcSet="/hero-fachada-detalle.webp" />
+                  <img
+                    src={fachada}
+                    alt="Fachada de Residencial Santa Liberata, ilustración a mano"
+                    width={1600}
+                    height={800}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block w-full h-auto"
+                  />
+                </picture>
+              </div>
+            </Reveal>
+
+            <div className="order-2 lg:order-1 text-center lg:text-left">
+              <Reveal delay={160}>
+                <h1 className="font-serif text-[clamp(2.75rem,6vw,5.5rem)] lg:text-[clamp(3.5rem,5.3vw,4.75rem)] leading-[0.98] tracking-[-0.02em] text-ink-strong mb-4 md:mb-5">
+                  <span className="lg:block">Residencial</span>{" "}
+                  <span className="lg:block">Santa Liberata</span>
+                </h1>
+              </Reveal>
+
+              <Reveal delay={220}>
+                <p className="font-serif italic text-xl md:text-[1.35rem] text-ink max-w-2xl mx-auto lg:mx-0 mb-3">
+                  Obra nueva boutique en Baiona.
+                </p>
+              </Reveal>
+
+              <Reveal delay={260}>
+                <p className="text-base text-ink max-w-2xl mx-auto lg:mx-0 mb-8">
+                  Cuatro viviendas boutique en el corazón histórico de Baiona.
+                </p>
+              </Reveal>
+
+              <Reveal delay={380}>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start lg:flex-col lg:items-start 2xl:flex-row mb-12 md:mb-16 lg:mb-0">
+                  <a href="#contacto" className="btn-primary w-full sm:w-64 whitespace-nowrap">Solicitar dossier</a>
+                  <a href="#viviendas" className="btn-ghost w-full sm:w-64 whitespace-nowrap">Conocer las viviendas</a>
+                </div>
+              </Reveal>
             </div>
-            <div className="hairline mt-6 md:mt-8 mb-6 md:mb-8" />
-          </Reveal>
+          </div>
 
-          <Reveal delay={160}>
-            <h1 className="font-serif text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] tracking-[-0.02em] text-ink-strong mb-4 md:mb-5">
-              Residencial Santa Liberata
-            </h1>
-          </Reveal>
-
-          <Reveal delay={220}>
-            <p className="font-serif italic text-xl md:text-[1.35rem] text-ink max-w-2xl mx-auto mb-3">
-              Obra nueva boutique en Baiona.
-            </p>
-          </Reveal>
-
-          <Reveal delay={260}>
-            <p className="text-base text-ink max-w-2xl mx-auto mb-8">
-              Cuatro viviendas boutique en el corazón histórico de Baiona.
-            </p>
-          </Reveal>
-
-          <Reveal delay={380}>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 md:mb-16">
-              <a href="#contacto" className="btn-primary w-full sm:w-64 whitespace-nowrap">Solicitar dossier</a>
-              <a href="#viviendas" className="btn-ghost w-full sm:w-64 whitespace-nowrap">Conocer las viviendas</a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={460}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6 text-left max-w-5xl mx-auto">
+          <Reveal delay={460} className="lg:mt-20 lg:border-t lg:border-border lg:pt-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6 text-left max-w-5xl mx-auto lg:max-w-none">
               {[
                 ["Unidades", "4 viviendas"],
                 ["Ubicación", "Plaza Santa Liberata, 8, Baiona"],
